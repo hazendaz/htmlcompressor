@@ -29,8 +29,8 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Integration tests for all four Velocity compression directives using a real {@link VelocityEngine}. The directives
- * are registered via the {@code userdirective} property so that {@code init()} and {@code render()} are both exercised
- * with real Velocity runtime services.
+ * are registered via the {@code runtime.custom_directives} property so that {@code init()} and {@code render()} are
+ * both exercised with real Velocity runtime services.
  */
 class VelocityDirectivesTest {
 
@@ -58,11 +58,12 @@ class VelocityDirectivesTest {
     @BeforeEach
     void setUp() {
         engine = new VelocityEngine();
-        engine.setProperty("userdirective",
+        engine.setProperty("runtime.custom_directives",
                 "com.googlecode.htmlcompressor.velocity.HtmlCompressorDirective,"
                         + "com.googlecode.htmlcompressor.velocity.XmlCompressorDirective,"
                         + "com.googlecode.htmlcompressor.velocity.CssCompressorDirective,"
                         + "com.googlecode.htmlcompressor.velocity.JavaScriptCompressorDirective");
+        engine.setProperty("runtime.strict_math", true);
         engine.init();
     }
 
@@ -114,8 +115,10 @@ class VelocityDirectivesTest {
     @Test
     void testHtmlDirectiveDisabledLeavesContentUnchanged() {
         VelocityEngine disabledEngine = new VelocityEngine();
-        disabledEngine.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.HtmlCompressorDirective");
+        disabledEngine.setProperty("runtime.custom_directives",
+                "com.googlecode.htmlcompressor.velocity.HtmlCompressorDirective");
         disabledEngine.setProperty("userdirective.compressHtml.enabled", "false");
+        disabledEngine.setProperty("runtime.strict_math", true);
         disabledEngine.init();
 
         StringWriter out = new StringWriter();
@@ -134,8 +137,9 @@ class VelocityDirectivesTest {
     @Test
     void testHtmlDirectiveRemoveIntertagSpaces() {
         VelocityEngine ve = new VelocityEngine();
-        ve.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.HtmlCompressorDirective");
+        ve.setProperty("runtime.custom_directives", "com.googlecode.htmlcompressor.velocity.HtmlCompressorDirective");
         ve.setProperty("userdirective.compressHtml.removeIntertagSpaces", "true");
+        ve.setProperty("runtime.strict_math", true);
         ve.init();
 
         StringWriter out = new StringWriter();
@@ -175,8 +179,9 @@ class VelocityDirectivesTest {
     @Test
     void testXmlDirectivePreserveCommentsWhenConfigured() {
         VelocityEngine ve = new VelocityEngine();
-        ve.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.XmlCompressorDirective");
+        ve.setProperty("runtime.custom_directives", "com.googlecode.htmlcompressor.velocity.XmlCompressorDirective");
         ve.setProperty("userdirective.compressXml.removeComments", "false");
+        ve.setProperty("runtime.strict_math", true);
         ve.init();
 
         StringWriter out = new StringWriter();
@@ -191,8 +196,9 @@ class VelocityDirectivesTest {
     @Test
     void testXmlDirectiveDisabledReturnsContent() {
         VelocityEngine ve = new VelocityEngine();
-        ve.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.XmlCompressorDirective");
+        ve.setProperty("runtime.custom_directives", "com.googlecode.htmlcompressor.velocity.XmlCompressorDirective");
         ve.setProperty("userdirective.compressXml.enabled", "false");
+        ve.setProperty("runtime.strict_math", true);
         ve.init();
 
         StringWriter out = new StringWriter();
@@ -221,8 +227,9 @@ class VelocityDirectivesTest {
     @Test
     void testCssDirectiveDisabledPassesThrough() {
         VelocityEngine ve = new VelocityEngine();
-        ve.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.CssCompressorDirective");
+        ve.setProperty("runtime.custom_directives", "com.googlecode.htmlcompressor.velocity.CssCompressorDirective");
         ve.setProperty("userdirective.compressCss.enabled", "false");
+        ve.setProperty("runtime.strict_math", true);
         ve.init();
 
         StringWriter out = new StringWriter();
@@ -239,8 +246,9 @@ class VelocityDirectivesTest {
     @Test
     void testCssDirectiveWithLineBreakSetting() {
         VelocityEngine ve = new VelocityEngine();
-        ve.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.CssCompressorDirective");
+        ve.setProperty("runtime.custom_directives", "com.googlecode.htmlcompressor.velocity.CssCompressorDirective");
         ve.setProperty("userdirective.compressCss.yuiCssLineBreak", "0");
+        ve.setProperty("runtime.strict_math", true);
         ve.init();
 
         StringWriter out = new StringWriter();
@@ -270,8 +278,10 @@ class VelocityDirectivesTest {
     @Test
     void testJsDirectiveDisabledPassesThrough() {
         VelocityEngine ve = new VelocityEngine();
-        ve.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.JavaScriptCompressorDirective");
+        ve.setProperty("runtime.custom_directives",
+                "com.googlecode.htmlcompressor.velocity.JavaScriptCompressorDirective");
         ve.setProperty("userdirective.compressJs.enabled", "false");
+        ve.setProperty("runtime.strict_math", true);
         ve.init();
 
         StringWriter out = new StringWriter();
@@ -287,8 +297,10 @@ class VelocityDirectivesTest {
     @Test
     void testJsDirectiveYuiNoMunge() {
         VelocityEngine ve = new VelocityEngine();
-        ve.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.JavaScriptCompressorDirective");
+        ve.setProperty("runtime.custom_directives",
+                "com.googlecode.htmlcompressor.velocity.JavaScriptCompressorDirective");
         ve.setProperty("userdirective.compressJs.yuiJsNoMunge", "true");
+        ve.setProperty("runtime.strict_math", true);
         ve.init();
 
         StringWriter out = new StringWriter();
@@ -304,9 +316,11 @@ class VelocityDirectivesTest {
     @Test
     void testJsDirectiveClosureCompiler() {
         VelocityEngine ve = new VelocityEngine();
-        ve.setProperty("userdirective", "com.googlecode.htmlcompressor.velocity.JavaScriptCompressorDirective");
+        ve.setProperty("runtime.custom_directives",
+                "com.googlecode.htmlcompressor.velocity.JavaScriptCompressorDirective");
         // configure closure via the compressHtml.jsCompressor key (as the directive reads it)
         ve.setProperty("userdirective.compressHtml.jsCompressor", "closure");
+        ve.setProperty("runtime.strict_math", true);
         ve.init();
 
         StringWriter out = new StringWriter();
