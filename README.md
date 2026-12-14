@@ -9,52 +9,45 @@
 
 See the project site [here](https://hazendaz.github.io/htmlcompressor/).
 
-Small, fast and very easy to use Java library that minifies given HTML or XML source by removing extra whitespaces, comments and other unneeded characters without breaking the content structure. As a result pages become smaller in size and load faster. A command-line version of the compressor is also available.
+Small, fast and easy-to-use Java library that minifies HTML or XML source by removing extra whitespace, comments, and other unnecessary characters
+without breaking the content structure. As a result, pages become smaller in size and load faster.
 
 ## Version Selection
 
 - HtmlCompressor 1.x supports the javax namespace.
 - HtmlCompressor 2.x supports the jakarta namespace.
 
-## Distribution Contents
+## Installation
 
-The distribution ZIP contains:
+HtmlCompressor is distributed through [Maven Central](https://central.sonatype.com/artifact/com.github.hazendaz/htmlcompressor).
 
-- `${project.artifactId}-${project.version}.jar` - Main library and executable command-line application.
-- `lib/` - Runtime dependencies, including optional compression engines and their transitive dependencies.
-- `README.md` - This documentation.
-
-The distribution is intended for standalone command-line use and Java projects that do not use Maven.
-
-## Usage
-
-### Java Projects
-
-For Java projects, add the HtmlCompressor JAR and the JARs in the `lib/` directory to your project's classpath.
-
-Maven users can instead declare the dependency directly:
+Add the following dependency to your Maven project:
 
 ```xml
 <dependency>
     <groupId>com.github.hazendaz</groupId>
     <artifactId>htmlcompressor</artifactId>
-    <version>${project.version}</version>
+    <version>RELEASE_VERSION</version>
 </dependency>
 ```
 
-### Command Line
+For Gradle projects, add the dependency:
 
-The distribution includes all runtime dependencies required by the command-line application.
-
-Run the following command from the extracted distribution directory:
-
-```shell
-java -jar ${project.artifactId}-${project.version}.jar -h
+```groovy
+implementation 'com.github.hazendaz:htmlcompressor:RELEASE_VERSION'
 ```
 
-This displays a brief description of the available parameters.
+HtmlCompressor is a standard Java library and can also be used directly from other Java build systems or applications by resolving its Maven Central dependencies.
 
-Refer to the [project site](https://hazendaz.github.io/htmlcompressor/) for documentation.
+## Usage
+
+HtmlCompressor can be integrated directly into Java applications to compress HTML or XML content programmatically.
+
+For Maven projects, [htmlcompressor-maven-plugin](https://github.com/hazendaz/htmlcompressor-maven-plugin) provides integration for compressing HTML and XML resources as part of the build lifecycle.
+
+For other build systems, HtmlCompressor can be called directly from Java code and integrated into existing build processes.
+
+Refer to the [project site](https://hazendaz.github.io/htmlcompressor/) for documentation and usage examples.
 
 ## Project Build
 
