@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
 
        Copyright 2009-2026 the original author or authors.
@@ -15,57 +16,37 @@
        limitations under the License.
 
 -->
-<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
 
-  <id>distribution</id>
+    <id>distribution</id>
 
-  <formats>
-    <format>zip</format>
-  </formats>
+    <formats>
+        <format>zip</format>
+    </formats>
 
-  <dependencySets>
-    <dependencySet>
-        <unpack>false</unpack>
-        <outputDirectory>lib</outputDirectory>
-        <useProjectArtifact>false</useProjectArtifact>
-        <useTransitiveDependencies>false</useTransitiveDependencies>
-        <includes>
-            <include>*:jar</include>
-        </includes>
-    </dependencySet>
-  </dependencySets>
+    <includeBaseDirectory>false</includeBaseDirectory>
 
-  <fileSets>
-    <fileSet>
-      <directory>${project.basedir}/src</directory>
-    </fileSet>
-    <fileSet>
-      <directory>${project.basedir}</directory>
-      <includes>
-        <include>pom.xml</include>
-        <include>*.txt</include>
-      </includes>
-      <excludes>
-        <exclude>README.md</exclude>
-      </excludes>
-    </fileSet>
-    <fileSet>
-      <directory>${project.build.directory}</directory>
-      <outputDirectory>bin</outputDirectory>
-      <includes>
-        <include>*.jar</include>
-      </includes>
-    </fileSet>
-    <fileSet>
-      <directory>${project.build.directory}/apidocs</directory>
-      <outputDirectory>doc</outputDirectory>
-    </fileSet>
-  </fileSets>
-  <files>
-    <file>
-      <source>README.md</source>
-      <filtered>true</filtered>
-    </file>
-  </files>
+    <dependencySets>
+        <dependencySet>
+            <outputDirectory>lib</outputDirectory>
+            <useProjectArtifact>false</useProjectArtifact>
+            <useTransitiveDependencies>true</useTransitiveDependencies>
+            <unpack>false</unpack>
+            <scope>runtime</scope>
+        </dependencySet>
+    </dependencySets>
+
+    <files>
+        <file>
+            <source>${project.build.directory}/${project.build.finalName}.jar</source>
+            <outputDirectory>/</outputDirectory>
+        </file>
+        <file>
+            <source>${project.basedir}/README.md</source>
+            <outputDirectory>/</outputDirectory>
+            <filtered>true</filtered>
+        </file>
+    </files>
+
 </assembly>
