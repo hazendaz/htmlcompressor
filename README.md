@@ -60,7 +60,7 @@ Refer to the [project site](https://hazendaz.github.io/htmlcompressor/) for docu
 
 - Install JDK 21+ (https://www.oracle.com/java/technologies/downloads/).
 - Install Maven 3.9.16+ (https://maven.apache.org/download.html).
-- Run `build.bat` or `build.sh`.
+- Run `mvn clean install`.
 - Compiled binaries will be placed in the `/target` subdirectory.
 
 ## Changelog
