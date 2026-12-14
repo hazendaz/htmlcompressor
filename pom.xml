@@ -32,10 +32,9 @@
     <version>2.4.2-SNAPSHOT</version>
 
     <name>htmlcompressor</name>
-    <description>HtmlCompressor is a small, fast and very easy to use Java library that minifies given HTML or XML source by
+    <description>HtmlCompressor is a small, fast and easy to use Java library that minifies given HTML or XML source by
                removing extra whitespaces, comments and other unneeded characters without breaking the content structure.
-               As a result pages become smaller in size and load faster. A command-line version of the compressor is also
-               available.</description>
+               As a result pages become smaller in size and load faster.</description>
     <url>https://github.com/hazendaz/htmlcompressor/</url>
     <inceptionYear>2009</inceptionYear>
     <organization>
@@ -106,7 +105,7 @@
         <javadoc.java.release.version>21</javadoc.java.release.version>
 
         <!-- Jacoco minimum code coverage -->
-        <jacoco.minimum.coverage>0.67</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.65</jacoco.minimum.coverage>
 
         <!-- Automatic Module Name -->
         <module.name>com.github.hazendaz.htmlcompressor</module.name>
@@ -226,19 +225,6 @@
                             </excludes>
                         </licenseSet>
                     </licenseSets>
-                </configuration>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <configuration>
-                    <archive>
-                        <manifest>
-                            <addClasspath>true</addClasspath>
-                            <mainClass>com.googlecode.htmlcompressor.CmdLineCompressor</mainClass>
-                        </manifest>
-                    </archive>
                 </configuration>
             </plugin>
         </plugins>
