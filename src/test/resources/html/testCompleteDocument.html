@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Compression demonstration</title>
+    <!-- This comment should disappear from the HTML. -->
+    <script src="/assets/external.js" defer></script>
+    <script type="application/json" id="settings">
+      { "message": "keep  these spaces", "enabled": true }
+    </script>
+    <script id="format-script">
+        // Format the label without treating its markup as HTML.
+        window.formatLabel = function (count) {
+            var prefix = "Café <ready> & waiting";
+            if (count > 1) {
+                return prefix + ": " + count + " items";
+            }
+            return prefix + ": " + count + " item";
+        };
+    </script>
+</head>
+<body>
+    <main class="content" data-page="demo">
+        <h1>Compression demonstration</h1>
+        <p id="status">Waiting for updates.</p>
+    </main>
+    <script id="update-script">
+        /* Update text only, so HTML-like characters remain literal. */
+        window.updateStatus = function (count) {
+            var statusElement = document.getElementById("status");
+            if (count >= 0) {
+                statusElement.textContent = window.formatLabel(count);
+            } else {
+                statusElement.textContent = "No items";
+            }
+        };
+        window.updateStatus(2);
+    </script>
+</body>
+</html>
