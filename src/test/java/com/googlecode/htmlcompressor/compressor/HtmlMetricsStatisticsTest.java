@@ -19,8 +19,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class HtmlMetricsStatisticsTest.
+ */
 class HtmlMetricsStatisticsTest {
 
+    /**
+     * Instantiates a new html metrics statistics test.
+     */
+    HtmlMetricsStatisticsTest() {
+    }
+
+    /**
+     * Test html metrics accessors and to string.
+     */
     @Test
     void testHtmlMetricsAccessorsAndToString() {
         HtmlMetrics metrics = new HtmlMetrics();
@@ -39,6 +51,9 @@ class HtmlMetricsStatisticsTest {
                 metrics.toString());
     }
 
+    /**
+     * Test html compressor statistics accessors and to string.
+     */
     @Test
     void testHtmlCompressorStatisticsAccessorsAndToString() {
         HtmlMetrics original = new HtmlMetrics();

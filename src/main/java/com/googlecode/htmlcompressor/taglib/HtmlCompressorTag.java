@@ -126,6 +126,12 @@ public class HtmlCompressorTag extends BodyTagSupport {
     /** The closure opt level. */
     private String closureOptLevel = ClosureJavaScriptCompressor.COMPILATION_LEVEL_SIMPLE;
 
+    /**
+     * Instantiates a new html compressor tag.
+     */
+    public HtmlCompressorTag() {
+    }
+
     @Override
     public int doEndTag() throws JspException {
 

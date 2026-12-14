@@ -401,6 +401,12 @@ public class HtmlCompressor implements Compressor {
     protected static final Pattern tempLineBreakPattern = Pattern.compile("%%%~COMPRESS~LT~(\\d+?)~%%%");
 
     /**
+     * Instantiates a new html compressor.
+     */
+    public HtmlCompressor() {
+    }
+
+    /**
      * The main method that compresses given HTML source and returns compressed result.
      *
      * @param html

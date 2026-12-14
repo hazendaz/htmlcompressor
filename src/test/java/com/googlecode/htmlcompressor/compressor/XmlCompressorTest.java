@@ -40,6 +40,12 @@ public class XmlCompressorTest {
     private static final String resPath = "./src/test/resources/xml/";
 
     /**
+     * Instantiates a new xml compressor test.
+     */
+    public XmlCompressorTest() {
+    }
+
+    /**
      * Test compress.
      *
      * @throws Exception

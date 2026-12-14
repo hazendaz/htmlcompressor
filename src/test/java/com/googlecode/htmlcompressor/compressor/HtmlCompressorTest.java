@@ -45,6 +45,12 @@ public class HtmlCompressorTest {
     private static final String resPath = "./src/test/resources/html/";
 
     /**
+     * Instantiates a new html compressor test.
+     */
+    public HtmlCompressorTest() {
+    }
+
+    /**
      * Test enabled.
      *
      * @throws Exception

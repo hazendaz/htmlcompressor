@@ -49,6 +49,12 @@ public class CssCompressorTag extends BodyTagSupport {
     /** The yui css line break. */
     private int yuiCssLineBreak = -1;
 
+    /**
+     * Instantiates a new css compressor tag.
+     */
+    public CssCompressorTag() {
+    }
+
     @Override
     public int doEndTag() throws JspException {
 

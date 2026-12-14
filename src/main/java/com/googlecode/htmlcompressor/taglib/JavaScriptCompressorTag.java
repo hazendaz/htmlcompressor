@@ -70,6 +70,12 @@ public class JavaScriptCompressorTag extends BodyTagSupport {
     /** The closure opt level. */
     private String closureOptLevel = ClosureJavaScriptCompressor.COMPILATION_LEVEL_SIMPLE;
 
+    /**
+     * Instantiates a new java script compressor tag.
+     */
+    public JavaScriptCompressorTag() {
+    }
+
     @Override
     public int doEndTag() throws JspException {
 

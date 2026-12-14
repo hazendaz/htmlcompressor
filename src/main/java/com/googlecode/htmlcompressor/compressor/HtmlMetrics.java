@@ -36,6 +36,12 @@ public class HtmlMetrics {
     private int inlineEventSize;
 
     /**
+     * Instantiates a new html metrics.
+     */
+    public HtmlMetrics() {
+    }
+
+    /**
      * Returns total filesize of a document.
      *
      * @return total filesize of a document, in bytes

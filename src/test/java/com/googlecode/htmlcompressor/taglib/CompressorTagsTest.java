@@ -49,15 +49,28 @@ import org.junit.jupiter.api.Test;
  */
 class CompressorTagsTest {
 
+    /** The html content. */
     private static final String HTML_CONTENT = "<html>  <!-- comment -->  <body>  <p>hello  world</p>  </body>  </html>";
+    /** The xml content. */
     private static final String XML_CONTENT = "<root>  <!-- comment -->  <child>  text  </child>  </root>";
+    /** The css content. */
     private static final String CSS_CONTENT = "body  {  color :  red ;  margin :  0  ;  }";
+    /** The js content. */
     private static final String JS_CONTENT = "function  add ( a , b )  {  return  a + b ;  }";
+
+    /**
+     * Instantiates a new compressor tags test.
+     */
+    CompressorTagsTest() {
+    }
 
     // -----------------------------------------------------------------------
     // HtmlCompressorTag
     // -----------------------------------------------------------------------
 
+    /**
+     * Test html tag setters.
+     */
     @Test
     void testHtmlTagSetters() {
         HtmlCompressorTag tag = new HtmlCompressorTag();
@@ -90,6 +103,12 @@ class CompressorTagsTest {
         // no assertion needed – if setters throw that is a failure
     }
 
+    /**
+     * Test html tag do end tag compresses default settings.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testHtmlTagDoEndTagCompressesDefaultSettings() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -110,6 +129,12 @@ class CompressorTagsTest {
         assertTrue(output.contains("<html>"));
     }
 
+    /**
+     * Test html tag do end tag with preserve comments.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testHtmlTagDoEndTagWithPreserveComments() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -126,6 +151,12 @@ class CompressorTagsTest {
         assertTrue(writer.getOutput().contains("<!--"), "Expected comment to be preserved when removeComments=false");
     }
 
+    /**
+     * Test html tag do end tag disabled.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testHtmlTagDoEndTagDisabled() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -144,6 +175,12 @@ class CompressorTagsTest {
                 "Expected content to pass through unchanged when enabled=false");
     }
 
+    /**
+     * Test html tag do end tag remove intertag spaces.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testHtmlTagDoEndTagRemoveIntertagSpaces() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -160,6 +197,12 @@ class CompressorTagsTest {
         assertTrue(writer.getOutput().contains("><"), "Expected intertag spaces to be removed");
     }
 
+    /**
+     * Test html tag do end tag with closure compressor.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testHtmlTagDoEndTagWithClosureCompressor() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -176,6 +219,12 @@ class CompressorTagsTest {
         assertDoesNotThrow(tag::doEndTag);
     }
 
+    /**
+     * Test html tag do end tag closure advanced level.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testHtmlTagDoEndTagClosureAdvancedLevel() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -192,6 +241,12 @@ class CompressorTagsTest {
         assertDoesNotThrow(tag::doEndTag);
     }
 
+    /**
+     * Test html tag do end tag closure whitespace level.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testHtmlTagDoEndTagClosureWhitespaceLevel() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -212,6 +267,9 @@ class CompressorTagsTest {
     // XmlCompressorTag
     // -----------------------------------------------------------------------
 
+    /**
+     * Test xml tag setters.
+     */
     @Test
     void testXmlTagSetters() {
         XmlCompressorTag tag = new XmlCompressorTag();
@@ -220,6 +278,12 @@ class CompressorTagsTest {
         tag.setRemoveIntertagSpaces(true);
     }
 
+    /**
+     * Test xml tag do end tag removes comments by default.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testXmlTagDoEndTagRemovesCommentsByDefault() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -237,6 +301,12 @@ class CompressorTagsTest {
         assertTrue(output.contains("<child>"));
     }
 
+    /**
+     * Test xml tag do end tag preserve comments.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testXmlTagDoEndTagPreserveComments() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -253,6 +323,12 @@ class CompressorTagsTest {
         assertTrue(writer.getOutput().contains("<!--"), "Expected comment to be preserved when removeComments=false");
     }
 
+    /**
+     * Test xml tag do end tag disabled.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testXmlTagDoEndTagDisabled() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -274,6 +350,9 @@ class CompressorTagsTest {
     // CssCompressorTag
     // -----------------------------------------------------------------------
 
+    /**
+     * Test css tag setters.
+     */
     @Test
     void testCssTagSetters() {
         CssCompressorTag tag = new CssCompressorTag();
@@ -281,6 +360,12 @@ class CompressorTagsTest {
         tag.setYuiCssLineBreak(-1);
     }
 
+    /**
+     * Test css tag do end tag compresses css.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testCssTagDoEndTagCompressesCss() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -298,6 +383,12 @@ class CompressorTagsTest {
         assertTrue(output.length() < CSS_CONTENT.length(), "Expected CSS to be compressed (shorter output)");
     }
 
+    /**
+     * Test css tag do end tag disabled passes through.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testCssTagDoEndTagDisabledPassesThrough() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -318,6 +409,9 @@ class CompressorTagsTest {
     // JavaScriptCompressorTag
     // -----------------------------------------------------------------------
 
+    /**
+     * Test js tag setters.
+     */
     @Test
     void testJsTagSetters() {
         JavaScriptCompressorTag tag = new JavaScriptCompressorTag();
@@ -330,6 +424,12 @@ class CompressorTagsTest {
         tag.setClosureOptLevel("simple");
     }
 
+    /**
+     * Test js tag do end tag yui compresses js.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testJsTagDoEndTagYuiCompressesJs() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -348,6 +448,12 @@ class CompressorTagsTest {
         assertFalse(output.contains("  "), "Expected extra spaces to be removed by YUI");
     }
 
+    /**
+     * Test js tag do end tag disabled passes through.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testJsTagDoEndTagDisabledPassesThrough() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -364,6 +470,12 @@ class CompressorTagsTest {
         assertTrue(writer.getOutput().contains(JS_CONTENT), "Expected content to pass through when enabled=false");
     }
 
+    /**
+     * Test js tag do end tag closure simple.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testJsTagDoEndTagClosureSimple() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -380,6 +492,12 @@ class CompressorTagsTest {
         assertFalse(writer.getOutput().isBlank());
     }
 
+    /**
+     * Test js tag do end tag closure whitespace.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testJsTagDoEndTagClosureWhitespace() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -395,6 +513,12 @@ class CompressorTagsTest {
         assertDoesNotThrow(tag::doEndTag);
     }
 
+    /**
+     * Test js tag do end tag closure advanced.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testJsTagDoEndTagClosureAdvanced() throws Exception {
         StubJspWriter writer = new StubJspWriter();
@@ -417,12 +541,21 @@ class CompressorTagsTest {
     /** Minimal {@link JspWriter} that captures all output to an internal {@link StringBuilder}. */
     static class StubJspWriter extends JspWriter {
 
+        /** The sink. */
         private final StringBuilder sink = new StringBuilder();
 
+        /**
+         * Instantiates a new stub jsp writer.
+         */
         StubJspWriter() {
             super(0, false);
         }
 
+        /**
+         * Gets the output.
+         *
+         * @return the output
+         */
         String getOutput() {
             return sink.toString();
         }
@@ -578,8 +711,17 @@ class CompressorTagsTest {
      */
     static class StubBodyContent extends BodyContent {
 
+        /** The buf. */
         private final StringBuilder buf;
 
+        /**
+         * Instantiates a new stub body content.
+         *
+         * @param enclosing
+         *            the enclosing
+         * @param initialContent
+         *            the initial content
+         */
         StubBodyContent(JspWriter enclosing, String initialContent) {
             super(enclosing);
             this.buf = new StringBuilder(initialContent);
@@ -724,8 +866,15 @@ class CompressorTagsTest {
      */
     static class StubPageContext extends PageContext {
 
+        /** The out. */
         private final JspWriter out;
 
+        /**
+         * Instantiates a new stub page context.
+         *
+         * @param out
+         *            the out
+         */
         StubPageContext(JspWriter out) {
             this.out = out;
         }

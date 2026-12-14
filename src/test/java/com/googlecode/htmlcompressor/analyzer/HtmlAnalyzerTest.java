@@ -21,8 +21,12 @@ import com.googlecode.htmlcompressor.compressor.HtmlCompressor;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class HtmlAnalyzerTest.
+ */
 class HtmlAnalyzerTest {
 
+    /** The html source. */
     private static final String HTML_SOURCE = """
             <!doctype html>
             <html>
@@ -36,6 +40,15 @@ class HtmlAnalyzerTest {
             </html>
             """;
 
+    /**
+     * Instantiates a new html analyzer test.
+     */
+    HtmlAnalyzerTest() {
+    }
+
+    /**
+     * Test analyze with yui java script compressor.
+     */
     @Test
     void testAnalyzeWithYuiJavaScriptCompressor() {
         HtmlAnalyzer analyzer = new HtmlAnalyzer(HtmlCompressor.JS_COMPRESSOR_YUI);
@@ -43,6 +56,9 @@ class HtmlAnalyzerTest {
         assertDoesNotThrow(() -> analyzer.analyze(HTML_SOURCE));
     }
 
+    /**
+     * Test analyze with closure java script compressor.
+     */
     @Test
     void testAnalyzeWithClosureJavaScriptCompressor() {
         HtmlAnalyzer analyzer = new HtmlAnalyzer(HtmlCompressor.JS_COMPRESSOR_CLOSURE);

@@ -71,6 +71,12 @@ public class XmlCompressor implements Compressor {
             Pattern.DOTALL | Pattern.CASE_INSENSITIVE);
 
     /**
+     * Instantiates a new xml compressor.
+     */
+    public XmlCompressor() {
+    }
+
+    /**
      * The main method that compresses given XML source and returns compressed result.
      *
      * @param xml

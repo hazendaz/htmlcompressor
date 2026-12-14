@@ -55,6 +55,12 @@ public class YuiJavaScriptCompressor implements Compressor {
     /** The error reporter. */
     private ErrorReporter errorReporter = new DefaultErrorReporter();
 
+    /**
+     * Instantiates a new yui java script compressor.
+     */
+    public YuiJavaScriptCompressor() {
+    }
+
     @Override
     public String compress(String source) {
 
@@ -79,6 +85,12 @@ public class YuiJavaScriptCompressor implements Compressor {
      *      Interface</a>
      */
     public static class DefaultErrorReporter implements ErrorReporter {
+
+        /**
+         * Instantiates a new default error reporter.
+         */
+        public DefaultErrorReporter() {
+        }
 
         @Override
         public void warning(String message, String sourceName, int line, String lineSource, int lineOffset) {

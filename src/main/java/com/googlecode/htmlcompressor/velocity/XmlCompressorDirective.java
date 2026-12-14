@@ -39,6 +39,12 @@ public class XmlCompressorDirective extends Directive {
     /** The Constant xmlCompressor. */
     private static final XmlCompressor xmlCompressor = new XmlCompressor();
 
+    /**
+     * Instantiates a new xml compressor directive.
+     */
+    public XmlCompressorDirective() {
+    }
+
     @Override
     public String getName() {
         return "compressXml";

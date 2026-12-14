@@ -39,6 +39,12 @@ public class YuiCssCompressor implements Compressor {
     /** The line break. */
     private int lineBreak = -1;
 
+    /**
+     * Instantiates a new yui css compressor.
+     */
+    public YuiCssCompressor() {
+    }
+
     @Override
     public String compress(String source) {
         StringWriter result = new StringWriter();

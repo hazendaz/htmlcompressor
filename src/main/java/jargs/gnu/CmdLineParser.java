@@ -43,6 +43,12 @@ public class CmdLineParser {
     private HashMap<String, Object> values = HashMap.newHashMap(10);
 
     /**
+     * Instantiates a new cmd line parser.
+     */
+    public CmdLineParser() {
+    }
+
+    /**
      * Base class for exceptions that may be thrown when options are parsed.
      */
     public abstract static class OptionException extends Exception {

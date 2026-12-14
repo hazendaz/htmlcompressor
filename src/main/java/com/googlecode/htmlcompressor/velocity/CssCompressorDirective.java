@@ -46,6 +46,12 @@ public class CssCompressorDirective extends Directive {
     /** The yui css line break. */
     private int yuiCssLineBreak = -1;
 
+    /**
+     * Instantiates a new css compressor directive.
+     */
+    public CssCompressorDirective() {
+    }
+
     @Override
     public String getName() {
         return "compressCss";

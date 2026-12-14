@@ -41,6 +41,12 @@ public class HtmlCompressorDirective extends Directive {
     /** The Constant htmlCompressor. */
     private static final HtmlCompressor htmlCompressor = new HtmlCompressor();
 
+    /**
+     * Instantiates a new html compressor directive.
+     */
+    public HtmlCompressorDirective() {
+    }
+
     @Override
     public String getName() {
         return "compressHtml";

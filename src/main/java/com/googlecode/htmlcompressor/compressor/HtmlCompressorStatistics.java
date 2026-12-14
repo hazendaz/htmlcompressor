@@ -35,6 +35,12 @@ public class HtmlCompressorStatistics {
     private int preservedSize;
 
     /**
+     * Instantiates a new html compressor statistics.
+     */
+    public HtmlCompressorStatistics() {
+    }
+
+    /**
      * Returns metrics of an uncompressed document.
      *
      * @return metrics of an uncompressed document

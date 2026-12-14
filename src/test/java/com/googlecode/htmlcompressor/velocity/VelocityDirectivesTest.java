@@ -34,13 +34,27 @@ import org.junit.jupiter.api.Test;
  */
 class VelocityDirectivesTest {
 
+    /** The html block. */
     private static final String HTML_BLOCK = "<html>  <!-- comment -->  <body>  <p>hello  world</p>  </body>  </html>";
+    /** The xml block. */
     private static final String XML_BLOCK = "<root>  <!-- comment -->  <child>  text  </child>  </root>";
+    /** The css block. */
     private static final String CSS_BLOCK = "body  {  color :  red ;  margin :  0  ;  }";
+    /** The js block. */
     private static final String JS_BLOCK = "function  add ( a , b )  {  return  a + b ;  }";
 
+    /** The engine. */
     private VelocityEngine engine;
 
+    /**
+     * Instantiates a new velocity directives test.
+     */
+    VelocityDirectivesTest() {
+    }
+
+    /**
+     * Set up.
+     */
     @BeforeEach
     void setUp() {
         engine = new VelocityEngine();
@@ -56,6 +70,14 @@ class VelocityDirectivesTest {
     // Helper
     // -----------------------------------------------------------------------
 
+    /**
+     * Evaluate.
+     *
+     * @param template
+     *            the template
+     *
+     * @return the string
+     */
     private String evaluate(String template) {
         StringWriter out = new StringWriter();
         engine.evaluate(new VelocityContext(), out, "test", new StringReader(template));
@@ -66,6 +88,9 @@ class VelocityDirectivesTest {
     // HtmlCompressorDirective
     // -----------------------------------------------------------------------
 
+    /**
+     * Test html directive compresses multiple spaces.
+     */
     @Test
     void testHtmlDirectiveCompressesMultipleSpaces() {
         String result = evaluate("#compressHtml\n" + HTML_BLOCK + "\n#end");
@@ -74,12 +99,18 @@ class VelocityDirectivesTest {
         assertFalse(result.contains("  "), "Expected multiple spaces to be removed");
     }
 
+    /**
+     * Test html directive removes comments by default.
+     */
     @Test
     void testHtmlDirectiveRemovesCommentsByDefault() {
         String result = evaluate("#compressHtml\n" + HTML_BLOCK + "\n#end");
         assertFalse(result.contains("<!--"), "Expected HTML comment to be removed by default");
     }
 
+    /**
+     * Test html directive disabled leaves content unchanged.
+     */
     @Test
     void testHtmlDirectiveDisabledLeavesContentUnchanged() {
         VelocityEngine disabledEngine = new VelocityEngine();
@@ -97,6 +128,9 @@ class VelocityDirectivesTest {
         assertNotNull(out.toString());
     }
 
+    /**
+     * Test html directive remove intertag spaces.
+     */
     @Test
     void testHtmlDirectiveRemoveIntertagSpaces() {
         VelocityEngine ve = new VelocityEngine();
@@ -115,6 +149,9 @@ class VelocityDirectivesTest {
     // XmlCompressorDirective
     // -----------------------------------------------------------------------
 
+    /**
+     * Test xml directive compresses and removes comments by default.
+     */
     @Test
     void testXmlDirectiveCompressesAndRemovesCommentsByDefault() {
         String result = evaluate("#compressXml\n" + XML_BLOCK + "\n#end");
@@ -122,6 +159,9 @@ class VelocityDirectivesTest {
         assertFalse(result.contains("<!--"), "Expected XML comments to be removed");
     }
 
+    /**
+     * Test xml directive removes intertag spaces by default.
+     */
     @Test
     void testXmlDirectiveRemovesIntertagSpacesByDefault() {
         String result = evaluate("#compressXml\n" + XML_BLOCK + "\n#end");
@@ -129,6 +169,9 @@ class VelocityDirectivesTest {
         assertTrue(result.contains("><") || !result.contains("  "), "Expected intertag spaces to be removed");
     }
 
+    /**
+     * Test xml directive preserve comments when configured.
+     */
     @Test
     void testXmlDirectivePreserveCommentsWhenConfigured() {
         VelocityEngine ve = new VelocityEngine();
@@ -142,6 +185,9 @@ class VelocityDirectivesTest {
         assertTrue(out.toString().contains("<!--"), "Expected XML comment to be preserved");
     }
 
+    /**
+     * Test xml directive disabled returns content.
+     */
     @Test
     void testXmlDirectiveDisabledReturnsContent() {
         VelocityEngine ve = new VelocityEngine();
@@ -159,6 +205,9 @@ class VelocityDirectivesTest {
     // CssCompressorDirective
     // -----------------------------------------------------------------------
 
+    /**
+     * Test css directive compresses whitespace.
+     */
     @Test
     void testCssDirectiveCompressesWhitespace() {
         String result = evaluate("#compressCss\n" + CSS_BLOCK + "\n#end");
@@ -166,6 +215,9 @@ class VelocityDirectivesTest {
         assertTrue(result.length() < CSS_BLOCK.length(), "Expected CSS to be compressed (shorter than input)");
     }
 
+    /**
+     * Test css directive disabled passes through.
+     */
     @Test
     void testCssDirectiveDisabledPassesThrough() {
         VelocityEngine ve = new VelocityEngine();
@@ -181,6 +233,9 @@ class VelocityDirectivesTest {
                 "Expected disabled CSS directive to pass content through unchanged");
     }
 
+    /**
+     * Test css directive with line break setting.
+     */
     @Test
     void testCssDirectiveWithLineBreakSetting() {
         VelocityEngine ve = new VelocityEngine();
@@ -198,6 +253,9 @@ class VelocityDirectivesTest {
     // JavaScriptCompressorDirective (YUI)
     // -----------------------------------------------------------------------
 
+    /**
+     * Test js directive yui compresses whitespace.
+     */
     @Test
     void testJsDirectiveYuiCompressesWhitespace() {
         String result = evaluate("#compressJs\n" + JS_BLOCK + "\n#end");
@@ -206,6 +264,9 @@ class VelocityDirectivesTest {
         assertFalse(result.contains("  "), "Expected extra spaces to be removed by YUI");
     }
 
+    /**
+     * Test js directive disabled passes through.
+     */
     @Test
     void testJsDirectiveDisabledPassesThrough() {
         VelocityEngine ve = new VelocityEngine();
@@ -220,6 +281,9 @@ class VelocityDirectivesTest {
                 "Expected disabled JS directive to pass content through unchanged");
     }
 
+    /**
+     * Test js directive yui no munge.
+     */
     @Test
     void testJsDirectiveYuiNoMunge() {
         VelocityEngine ve = new VelocityEngine();
@@ -234,6 +298,9 @@ class VelocityDirectivesTest {
         assertNotNull(out.toString());
     }
 
+    /**
+     * Test js directive closure compiler.
+     */
     @Test
     void testJsDirectiveClosureCompiler() {
         VelocityEngine ve = new VelocityEngine();

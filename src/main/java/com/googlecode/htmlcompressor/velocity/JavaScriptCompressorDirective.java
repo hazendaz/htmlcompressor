@@ -66,6 +66,12 @@ public class JavaScriptCompressorDirective extends Directive {
     /** The closure opt level. */
     private String closureOptLevel = ClosureJavaScriptCompressor.COMPILATION_LEVEL_SIMPLE;
 
+    /**
+     * Instantiates a new java script compressor directive.
+     */
+    public JavaScriptCompressorDirective() {
+    }
+
     @Override
     public String getName() {
         return "compressJs";

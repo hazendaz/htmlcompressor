@@ -25,8 +25,23 @@ import java.util.Locale;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class CmdLineParserTest.
+ */
 class CmdLineParserTest {
 
+    /**
+     * Instantiates a new cmd line parser test.
+     */
+    CmdLineParserTest() {
+    }
+
+    /**
+     * Test parse short and long options with values.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testParseShortAndLongOptionsWithValues() throws Exception {
         CmdLineParser parser = new CmdLineParser();
@@ -43,6 +58,12 @@ class CmdLineParserTest {
         assertEquals("sample", parser.getOptionValue(name));
     }
 
+    /**
+     * Test parse combined flags and multiple occurrences.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testParseCombinedFlagsAndMultipleOccurrences() throws Exception {
         CmdLineParser parser = new CmdLineParser();
@@ -57,6 +78,9 @@ class CmdLineParserTest {
         assertEquals(List.of("first", "second"), parser.getOptionValues(include));
     }
 
+    /**
+     * Test unknown option and suboption are rejected.
+     */
     @Test
     void testUnknownOptionAndSuboptionAreRejected() {
         CmdLineParser parser = new CmdLineParser();
@@ -72,6 +96,9 @@ class CmdLineParserTest {
         assertEquals("-az", unknownSuboption.getOptionName());
     }
 
+    /**
+     * Test not flag and illegal value are rejected.
+     */
     @Test
     void testNotFlagAndIllegalValueAreRejected() {
         CmdLineParser parser = new CmdLineParser();
@@ -90,6 +117,12 @@ class CmdLineParserTest {
         assertEquals("not-a-number", invalidValue.getValue());
     }
 
+    /**
+     * Test option constructors and boolean long only option.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testOptionConstructorsAndBooleanLongOnlyOption() throws Exception {
         CmdLineParser parser = new CmdLineParser();
@@ -103,6 +136,12 @@ class CmdLineParserTest {
         assertEquals("Null longForm not allowed", exception.getMessage());
     }
 
+    /**
+     * Test long option short and long form.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testLongOptionShortAndLongForm() throws Exception {
         CmdLineParser parser = new CmdLineParser();
@@ -115,6 +154,9 @@ class CmdLineParserTest {
         assertEquals(200L, parser.getOptionValue(sizeLong));
     }
 
+    /**
+     * Test long option illegal value.
+     */
     @Test
     void testLongOptionIllegalValue() {
         CmdLineParser parser = new CmdLineParser();
@@ -126,6 +168,12 @@ class CmdLineParserTest {
         assertEquals("not-a-long", ex.getValue());
     }
 
+    /**
+     * Test double dash ends option parsing.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testDoubleDashEndsOptionParsing() throws Exception {
         CmdLineParser parser = new CmdLineParser();
@@ -141,6 +189,12 @@ class CmdLineParserTest {
         assertTrue(parser.getRemainingArgs().contains("extra-arg"));
     }
 
+    /**
+     * Test get option values returns all occurrences.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testGetOptionValuesReturnsAllOccurrences() throws Exception {
         CmdLineParser parser = new CmdLineParser();
@@ -151,6 +205,12 @@ class CmdLineParserTest {
         assertEquals(java.util.List.of("one", "two", "three"), parser.getOptionValues(include));
     }
 
+    /**
+     * Test exception message and option accessors.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testExceptionMessageAndOptionAccessors() throws Exception {
         CmdLineParser parser = new CmdLineParser();

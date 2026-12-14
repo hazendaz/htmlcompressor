@@ -49,6 +49,12 @@ public class XmlCompressorTag extends BodyTagSupport {
     /** The remove intertag spaces. */
     private boolean removeIntertagSpaces = true;
 
+    /**
+     * Instantiates a new xml compressor tag.
+     */
+    public XmlCompressorTag() {
+    }
+
     @Override
     public int doEndTag() throws JspException {
 

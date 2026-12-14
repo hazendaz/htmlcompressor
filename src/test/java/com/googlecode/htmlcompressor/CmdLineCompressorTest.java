@@ -28,6 +28,9 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/**
+ * The Class CmdLineCompressorTest.
+ */
 class CmdLineCompressorTest {
 
     /** Reusable HTML snippet with extra whitespace and a comment. */
@@ -36,31 +39,50 @@ class CmdLineCompressorTest {
     /** Reusable XML snippet. */
     private static final String SAMPLE_XML = "<root>  <!-- comment -->  <child>  text  </child>  </root>";
 
+    /** The tmp dir. */
     @TempDir
     Path tmpDir;
+
+    /**
+     * Instantiates a new cmd line compressor test.
+     */
+    CmdLineCompressorTest() {
+    }
 
     // -----------------------------------------------------------------------
     // Help / usage
     // -----------------------------------------------------------------------
 
+    /**
+     * Test help short option.
+     */
     @Test
     void testHelpShortOption() {
         CmdLineCompressor c = new CmdLineCompressor(new String[] { "-h" });
         assertDoesNotThrow(c::process);
     }
 
+    /**
+     * Test help long option.
+     */
     @Test
     void testHelpLongOption() {
         CmdLineCompressor c = new CmdLineCompressor(new String[] { "--help" });
         assertDoesNotThrow(c::process);
     }
 
+    /**
+     * Test help question mark short.
+     */
     @Test
     void testHelpQuestionMarkShort() {
         CmdLineCompressor c = new CmdLineCompressor(new String[] { "-?" });
         assertDoesNotThrow(c::process);
     }
 
+    /**
+     * Test help windows slash question.
+     */
     @Test
     void testHelpWindowsSlashQuestion() {
         // "/?" is handled by the manual arg-scan loop inside the constructor
@@ -72,6 +94,12 @@ class CmdLineCompressorTest {
     // HTML compression
     // -----------------------------------------------------------------------
 
+    /**
+     * Test compress html file to output file.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlFileToOutputFile() throws IOException {
         Path input = tmpDir.resolve("input.html");
@@ -88,6 +116,12 @@ class CmdLineCompressorTest {
         assertFalse(result.contains("  "));
     }
 
+    /**
+     * Test compress html with preserve comments.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlWithPreserveComments() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -102,6 +136,12 @@ class CmdLineCompressorTest {
         assertTrue(result.contains("<!--"));
     }
 
+    /**
+     * Test compress html with preserve multi spaces.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlWithPreserveMultiSpaces() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -118,6 +158,12 @@ class CmdLineCompressorTest {
         assertTrue(result.contains("  "));
     }
 
+    /**
+     * Test compress html with remove intertag spaces.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlWithRemoveIntertagSpaces() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -133,6 +179,12 @@ class CmdLineCompressorTest {
         assertTrue(result.contains("><"));
     }
 
+    /**
+     * Test compress html with remove quotes.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlWithRemoveQuotes() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -148,6 +200,12 @@ class CmdLineCompressorTest {
         assertTrue(result.contains("class=main"));
     }
 
+    /**
+     * Test remove surrounding spaces min.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testRemoveSurroundingSpacesMin() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -161,6 +219,12 @@ class CmdLineCompressorTest {
         assertTrue(Files.exists(output));
     }
 
+    /**
+     * Test remove surrounding spaces max.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testRemoveSurroundingSpacesMax() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -174,6 +238,12 @@ class CmdLineCompressorTest {
         assertTrue(Files.exists(output));
     }
 
+    /**
+     * Test remove surrounding spaces all.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testRemoveSurroundingSpacesAll() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -187,6 +257,12 @@ class CmdLineCompressorTest {
         assertTrue(Files.exists(output));
     }
 
+    /**
+     * Test remove surrounding spaces custom list.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testRemoveSurroundingSpacesCustomList() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -200,6 +276,12 @@ class CmdLineCompressorTest {
         assertTrue(Files.exists(output));
     }
 
+    /**
+     * Test compress html with advanced flags.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlWithAdvancedFlags() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -224,6 +306,12 @@ class CmdLineCompressorTest {
     // XML compression
     // -----------------------------------------------------------------------
 
+    /**
+     * Test compress xml file by extension.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressXmlFileByExtension() throws IOException {
         Path input = tmpDir.resolve("input.xml");
@@ -239,6 +327,12 @@ class CmdLineCompressorTest {
         assertTrue(result.contains("<child>"));
     }
 
+    /**
+     * Test compress xml explicit type.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressXmlExplicitType() throws IOException {
         Path input = tmpDir.resolve("input.html"); // wrong extension on purpose
@@ -253,6 +347,12 @@ class CmdLineCompressorTest {
         assertFalse(result.contains("<!--"));
     }
 
+    /**
+     * Test compress xml with preserve comments.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressXmlWithPreserveComments() throws IOException {
         Path input = tmpDir.resolve("in.xml");
@@ -271,6 +371,9 @@ class CmdLineCompressorTest {
     // Invalid / edge-case inputs
     // -----------------------------------------------------------------------
 
+    /**
+     * Test unknown type is handled gracefully.
+     */
     @Test
     void testUnknownTypeIsHandledGracefully() {
         CmdLineCompressor c = new CmdLineCompressor(new String[] { "--type", "pdf", "somefile.pdf" });
@@ -282,6 +385,12 @@ class CmdLineCompressorTest {
     // Output to a file vs. directory
     // -----------------------------------------------------------------------
 
+    /**
+     * Test single file to output file with no directory.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testSingleFileToOutputFileWithNoDirectory() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -299,6 +408,12 @@ class CmdLineCompressorTest {
     // Analyze mode
     // -----------------------------------------------------------------------
 
+    /**
+     * Test analyze mode with html file.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testAnalyzeModeWithHtmlFile() throws IOException {
         Path input = tmpDir.resolve("analyze.html");
@@ -308,6 +423,12 @@ class CmdLineCompressorTest {
         assertDoesNotThrow(c::process);
     }
 
+    /**
+     * Test analyze mode with closure js compressor.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testAnalyzeModeWithClosureJsCompressor() throws IOException {
         Path input = tmpDir.resolve("analyze.html");
@@ -322,6 +443,12 @@ class CmdLineCompressorTest {
     // Directory / CompressorFileFilter paths
     // -----------------------------------------------------------------------
 
+    /**
+     * Test compress html directory.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlDirectory() throws IOException {
         Path inputDir = tmpDir.resolve("indir");
@@ -340,6 +467,12 @@ class CmdLineCompressorTest {
         assertTrue(outputCount >= 2);
     }
 
+    /**
+     * Test compress html directory recursive.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlDirectoryRecursive() throws IOException {
         Path inputDir = tmpDir.resolve("recIn");
@@ -358,6 +491,12 @@ class CmdLineCompressorTest {
         assertTrue(Files.exists(outputDir));
     }
 
+    /**
+     * Test compress html directory with file mask.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlDirectoryWithFileMask() throws IOException {
         Path inputDir = tmpDir.resolve("masked");
@@ -378,6 +517,12 @@ class CmdLineCompressorTest {
         assertTrue(count >= 1);
     }
 
+    /**
+     * Test compress xml directory with xml type.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressXmlDirectoryWithXmlType() throws IOException {
         Path inputDir = tmpDir.resolve("xmlin");
@@ -394,6 +539,12 @@ class CmdLineCompressorTest {
         assertTrue(Files.exists(outputDir));
     }
 
+    /**
+     * Test multiple input files to directory output.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testMultipleInputFilesToDirectoryOutput() throws IOException {
         Path f1 = tmpDir.resolve("one.html");
@@ -416,6 +567,12 @@ class CmdLineCompressorTest {
     // Preserve special tag blocks
     // -----------------------------------------------------------------------
 
+    /**
+     * Test preserve php tags.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testPreservePhpTags() throws IOException {
         Path input = tmpDir.resolve("php.html");
@@ -430,6 +587,12 @@ class CmdLineCompressorTest {
         assertTrue(result.contains("<?php"));
     }
 
+    /**
+     * Test preserve server script.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testPreserveServerScript() throws IOException {
         Path input = tmpDir.resolve("ss.html");
@@ -444,6 +607,12 @@ class CmdLineCompressorTest {
         assertTrue(result.contains("<%"));
     }
 
+    /**
+     * Test preserve ssi.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testPreserveSsi() throws IOException {
         Path input = tmpDir.resolve("ssi.html");
@@ -462,6 +631,12 @@ class CmdLineCompressorTest {
     // Custom patterns file
     // -----------------------------------------------------------------------
 
+    /**
+     * Test custom patterns file.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCustomPatternsFile() throws IOException {
         Path input = tmpDir.resolve("patt.html");
@@ -478,6 +653,12 @@ class CmdLineCompressorTest {
         assertTrue(Files.exists(output));
     }
 
+    /**
+     * Test invalid patterns file logs error.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testInvalidPatternsFileLogsError() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -494,6 +675,12 @@ class CmdLineCompressorTest {
     // Single file written to stdout (no -o flag) – verify it doesn't throw
     // -----------------------------------------------------------------------
 
+    /**
+     * Test compress html file to stdout.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressHtmlFileToStdout() throws IOException {
         Path input = tmpDir.resolve("in.html");
@@ -504,6 +691,12 @@ class CmdLineCompressorTest {
         assertDoesNotThrow(c::process);
     }
 
+    /**
+     * Test compress xml file to stdout.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testCompressXmlFileToStdout() throws IOException {
         Path input = tmpDir.resolve("in.xml");
@@ -517,6 +710,12 @@ class CmdLineCompressorTest {
     // Edge-case: directory input without a directory output should log error
     // -----------------------------------------------------------------------
 
+    /**
+     * Test directory input without directory output is handled.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testDirectoryInputWithoutDirectoryOutputIsHandled() throws IOException {
         Path inputDir = tmpDir.resolve("alone");
@@ -533,6 +732,9 @@ class CmdLineCompressorTest {
     // main() entry point
     // -----------------------------------------------------------------------
 
+    /**
+     * Test main method with help.
+     */
     @Test
     void testMainMethodWithHelp() {
         assertDoesNotThrow(() -> CmdLineCompressor.main(new String[] { "-h" }));
@@ -542,6 +744,12 @@ class CmdLineCompressorTest {
     // File-filter with explicit type=xml and mask
     // -----------------------------------------------------------------------
 
+    /**
+     * Test xml type directory no mask filters xml files.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void testXmlTypeDirectoryNoMaskFiltersXmlFiles() throws IOException {
         Path inputDir = tmpDir.resolve("xmlmix");
