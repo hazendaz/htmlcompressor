@@ -35,20 +35,55 @@ import org.junit.jupiter.api.Test;
 import org.mozilla.javascript.Context;
 import org.mozilla.javascript.Scriptable;
 
+/**
+ * The Class HtmlDocumentIntegrationTest.
+ */
 class HtmlDocumentIntegrationTest {
 
+    /** The resources. */
     private static final Path RESOURCES = Path.of("src/test/resources/html");
 
+    /**
+     * Instantiates a new html document integration test.
+     */
+    HtmlDocumentIntegrationTest() {
+    }
+
+    /**
+     * Compress document with yui.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void compressDocumentWithYui() throws IOException {
         verifyDocument("YUI", new YuiJavaScriptCompressor(), "testCompleteDocumentYuiResult.html");
     }
 
+    /**
+     * Compress document with closure.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void compressDocumentWithClosure() throws IOException {
         verifyDocument("Closure", new ClosureJavaScriptCompressor(), "testCompleteDocumentClosureResult.html");
     }
 
+    /**
+     * Verify document.
+     *
+     * @param engine
+     *            the engine
+     * @param javascript
+     *            the javascript
+     * @param expectedFile
+     *            the expected file
+     *
+     * @throws IOException
+     *             the io exception
+     */
     private void verifyDocument(String engine, Compressor javascript, String expectedFile) throws IOException {
         String original = readFixture("testCompleteDocument.html");
         HtmlCompressor compressor = new HtmlCompressor();
@@ -102,10 +137,31 @@ class HtmlDocumentIntegrationTest {
         assertEquals(readFixture(expectedFile), compressed + "\n");
     }
 
+    /**
+     * Read fixture.
+     *
+     * @param filename
+     *            the filename
+     *
+     * @return the string
+     *
+     * @throws IOException
+     *             the io exception
+     */
     private String readFixture(String filename) throws IOException {
         return Files.readString(RESOURCES.resolve(filename), StandardCharsets.UTF_8).replace("\r\n", "\n");
     }
 
+    /**
+     * Script content.
+     *
+     * @param html
+     *            the html
+     * @param id
+     *            the id
+     *
+     * @return the string
+     */
     private String scriptContent(String html, String id) {
         Matcher matcher = Pattern.compile("<script id=\"" + Pattern.quote(id) + "\">(.*?)</script>", Pattern.DOTALL)
                 .matcher(html);
@@ -115,6 +171,14 @@ class HtmlDocumentIntegrationTest {
         return content;
     }
 
+    /**
+     * Assert script behavior.
+     *
+     * @param format
+     *            the format
+     * @param update
+     *            the update
+     */
     private void assertScriptBehavior(String format, String update) {
         try (Context context = Context.enter()) {
             Scriptable scope = context.initStandardObjects();
