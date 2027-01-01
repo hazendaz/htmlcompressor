@@ -105,7 +105,7 @@
         <javadoc.java.release.version>21</javadoc.java.release.version>
 
         <!-- Jacoco minimum code coverage -->
-        <jacoco.minimum.coverage>0.84</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.86</jacoco.minimum.coverage>
 
         <!-- Automatic Module Name -->
         <module.name>com.github.hazendaz.htmlcompressor</module.name>

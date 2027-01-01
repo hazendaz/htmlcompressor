@@ -1,5 +1,5 @@
 /*
- *    Copyright 2009-2026 the original author or authors.
+ *    Copyright 2009-2027 the original author or authors.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -16,6 +16,7 @@
 package com.googlecode.htmlcompressor.compressor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -43,6 +44,16 @@ public class XmlCompressorTest {
      * Instantiates a new xml compressor test.
      */
     public XmlCompressorTest() {
+    }
+
+    /**
+     * Returns null and empty xml unchanged.
+     */
+    @Test
+    void returnsNullAndEmptyXmlUnchanged() {
+        XmlCompressor xml = new XmlCompressor();
+        assertNull(xml.compress(null));
+        assertEquals("", xml.compress(""));
     }
 
     /**

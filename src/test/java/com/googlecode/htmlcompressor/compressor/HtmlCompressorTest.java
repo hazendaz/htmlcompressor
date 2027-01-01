@@ -1,5 +1,5 @@
 /*
- *    Copyright 2009-2026 the original author or authors.
+ *    Copyright 2009-2027 the original author or authors.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -425,6 +425,17 @@ public class HtmlCompressorTest {
         compressor.setPreserveLineBreaks(true);
 
         assertEquals(result, compressor.compress(source));
+    }
+
+    /** Regression test for issue #101. */
+    @Test
+    void testPreserveLineBreaksWithManyEmptyLines() {
+        HtmlCompressor compressor = new HtmlCompressor();
+        compressor.setPreserveLineBreaks(true);
+
+        String lines = "\n".repeat(10000);
+        assertEquals("\n", compressor.compress(lines));
+        assertEquals("a\r\nb", compressor.compress("a" + lines + " \r\n\tb"));
     }
 
     /**

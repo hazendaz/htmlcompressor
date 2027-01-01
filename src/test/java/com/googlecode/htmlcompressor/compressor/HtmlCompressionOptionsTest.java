@@ -31,6 +31,35 @@ import org.junit.jupiter.api.Test;
 class HtmlCompressionOptionsTest {
 
     /**
+     * Returns null and empty html unchanged.
+     */
+    @Test
+    void returnsNullAndEmptyHtmlUnchanged() {
+        HtmlCompressor html = new HtmlCompressor();
+        assertNull(html.compress(null));
+        assertEquals("", html.compress(""));
+    }
+
+    /**
+     * Counts preserved scripts line breaks and compressed conditional comments.
+     */
+    @Test
+    void countsPreservedScriptsLineBreaksAndCompressedConditionalComments() {
+        HtmlCompressor html = new HtmlCompressor();
+        html.setGenerateStatistics(true);
+        html.setPreserveLineBreaks(true);
+        String script = "var  x = 1;";
+        String prefix = "<script type=\"application/javascript\">" + script + "</script>\n";
+        String comment = "<!--[if IE]><p>legacy browser</p><![endif]-->";
+        assertEquals(prefix + comment, html.compress(prefix + "<!--[if IE]><p>legacy  browser</p><![endif]-->"));
+
+        HtmlCompressorStatistics stats = html.getStatistics();
+        assertEquals(script.length(), stats.getOriginalMetrics().getInlineScriptSize());
+        assertEquals(script.length(), stats.getCompressedMetrics().getInlineScriptSize());
+        assertEquals((script + "\n" + comment).length(), stats.getPreservedSize());
+    }
+
+    /**
      * Instantiates a new html compression options test.
      */
     HtmlCompressionOptionsTest() {
