@@ -1,5 +1,5 @@
 /*
- *    Copyright 2009-2026 the original author or authors.
+ *    Copyright 2009-2027 the original author or authors.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -359,7 +359,7 @@ public class HtmlCompressor implements Compressor {
             .compile("(\\son[a-z]+\\s*=\\s*')([^'\\\\\\r\\n]*(?:\\\\.[^'\\\\\\r\\n]*)*)(')", Pattern.CASE_INSENSITIVE);
 
     /** The Constant lineBreakPattern. */
-    protected static final Pattern lineBreakPattern = Pattern.compile("(?:\\p{Blank}*(\\r?\\n)\\p{Blank}*)+");
+    protected static final Pattern lineBreakPattern = Pattern.compile("(?:\\p{Blank}*(\\r?\\n)\\p{Blank}*)++");
 
     /** The Constant surroundingSpacesMinPattern. */
     protected static final Pattern surroundingSpacesMinPattern = Pattern.compile(
